@@ -1,0 +1,14 @@
+{
+  "telemetry.telemetryLevel": "off",
+  "workbench.colorTheme": "Default Dark Modern",
+  "editor.fontFamily": "JetBrains Mono, monospace",
+  "terminal.integrated.fontFamily": "JetBrains Mono",
+  "workbench.colorCustomizations": {
+    "editor.background": "#20252B",
+    "editor.foreground": "#D4D9DF",
+    "terminal.background": "#20252B",
+    "terminal.foreground": "#D4D9DF"
+  },
+  "editor.minimap.enabled": false,
+  "editor.renderWhitespace": "selection"
+}

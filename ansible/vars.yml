@@ -1,0 +1,42 @@
+base_packages:
+  - git
+  - nano
+  - python3-apt
+  - openssh-client
+  - ca-certificates
+  - curl
+  - gnupg
+  - bash-completion
+  - ripgrep
+  - fd-find
+  - bat
+  - fzf
+  - tree
+  - btop
+  - jq
+  - shellcheck
+  - tmux
+  - starship
+  - gitleaks
+  - pre-commit
+  - build-essential
+  - python3-venv
+  - pipx
+  - fonts-jetbrains-mono
+  - unattended-upgrades
+  - ufw
+  - xfce4-screensaver
+  - xfce4-terminal
+  - spice-vdagent
+  - gh
+vscode_extensions:
+  - ms-python.python
+  - ms-python.vscode-pylance
+  - charliermarsh.ruff
+  - redhat.vscode-yaml
+  - redhat.ansible
+  - tamasfe.even-better-toml
+  - yzhang.markdown-all-in-one
+install_vscode: true
+install_uv: true
+manage_firewall: true

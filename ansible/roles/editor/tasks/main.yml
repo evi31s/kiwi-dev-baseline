@@ -1,0 +1,46 @@
+- name: Configure official VS Code repository and editor
+  when: install_vscode
+  block:
+    - name: Create keyring directory
+      become: true
+      ansible.builtin.file:
+        path: /etc/apt/keyrings
+        state: directory
+        mode: '0755'
+    - name: Download Microsoft signing key
+      become: true
+      ansible.builtin.get_url:
+        url: https://packages.microsoft.com/keys/microsoft.asc
+        dest: /etc/apt/keyrings/kiwi-microsoft.asc
+        mode: '0644'
+    - name: Configure scoped APT source
+      become: true
+      ansible.builtin.copy:
+        dest: /etc/apt/sources.list.d/kiwi-vscode.list
+        mode: '0644'
+        content: |
+          deb [arch={{ 'amd64' if ansible_architecture == 'x86_64' else 'arm64' }} signed-by=/etc/apt/keyrings/kiwi-microsoft.asc] https://packages.microsoft.com/repos/code stable main
+    - name: Install editor
+      become: true
+      ansible.builtin.apt:
+        name: code
+        update_cache: true
+    - name: List installed extensions
+      ansible.builtin.command: code --list-extensions
+      register: extensions
+      changed_when: false
+    - name: Install missing extensions
+      ansible.builtin.command: 'code --install-extension {{ item }}'
+      loop: '{{ vscode_extensions }}'
+      when: item | lower not in (extensions.stdout_lines | map('lower') | list)
+    - name: Create editor configuration directory
+      ansible.builtin.file:
+        path: '{{ ansible_env.HOME }}/.config/Code/User'
+        state: directory
+        mode: '0755'
+    - name: Seed settings on fresh installation
+      ansible.builtin.copy:
+        src: settings.json
+        dest: '{{ ansible_env.HOME }}/.config/Code/User/settings.json'
+        force: false
+        mode: '0644'
