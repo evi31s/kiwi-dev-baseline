@@ -1,0 +1,10 @@
+- name: Inspect workstation
+  hosts: localhost
+  tasks:
+    - ansible.builtin.debug:
+        msg: '{{ ansible_distribution }} {{ ansible_distribution_version }} / {{ ansible_architecture }}'
+    - ansible.builtin.command: git --version
+      register: result
+      changed_when: false
+    - ansible.builtin.debug:
+        var: result.stdout

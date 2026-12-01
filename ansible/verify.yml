@@ -1,0 +1,39 @@
+- name: Verify baseline
+  hosts: localhost
+  vars_files: [vars.yml]
+  tasks:
+    - name: Check executable availability
+      ansible.builtin.command:
+        argv: "{{ item }}"
+      loop:
+        - [git, --version]
+        - [starship, --version]
+        - [rg, --version]
+        - [fdfind, --version]
+        - [batcat, --version]
+        - [fzf, --version]
+        - [jq, --version]
+        - [shellcheck, --version]
+        - [tmux, -V]
+        - [gitleaks, version]
+        - [pre-commit, --version]
+        - [ansible-vault, --version]
+        - [gh, --version]
+      loop_control:
+        label: "{{ item | join(' ') }}"
+      changed_when: false
+    - name: Check uv
+      ansible.builtin.command: '{{ ansible_env.HOME }}/.local/bin/uv --version'
+      changed_when: false
+      when: install_uv
+    - name: Check editor
+      ansible.builtin.command: code --version
+      changed_when: false
+      when: install_vscode
+    - name: Check clipboard packages are absent
+      ansible.builtin.package_facts:
+        manager: apt
+    - ansible.builtin.assert:
+        that:
+          - "'xfce4-clipman' not in ansible_facts.packages"
+          - "'xfce4-clipman-plugin' not in ansible_facts.packages"

@@ -1,0 +1,16 @@
+- name: Remove XFCE clipboard history manager
+  become: true
+  ansible.builtin.apt:
+    name: [xfce4-clipman, xfce4-clipman-plugin]
+    state: absent
+- name: Create terminal configuration directory
+  ansible.builtin.file:
+    path: '{{ ansible_env.HOME }}/.config/xfce4/terminal'
+    state: directory
+    mode: '0755'
+- name: Configure terminal palette
+  ansible.builtin.copy:
+    src: terminalrc
+    dest: '{{ ansible_env.HOME }}/.config/xfce4/terminal/terminalrc'
+    backup: true
+    mode: '0644'

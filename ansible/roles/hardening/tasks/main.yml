@@ -1,0 +1,33 @@
+- name: Enable periodic security updates
+  become: true
+  ansible.builtin.copy:
+    dest: /etc/apt/apt.conf.d/52kiwi-periodic
+    mode: '0644'
+    content: |
+      APT::Periodic::Update-Package-Lists "1";
+      APT::Periodic::Unattended-Upgrade "1";
+- name: Check firewall status
+  become: true
+  ansible.builtin.command: ufw status
+  environment: {LC_ALL: C}
+  register: ufw_status
+  changed_when: false
+  when: manage_firewall
+- name: Initialize firewall on inactive installation
+  become: true
+  ansible.builtin.command: '{{ item }}'
+  loop:
+    - ufw default deny incoming
+    - ufw default allow outgoing
+    - ufw --force enable
+  when: "manage_firewall and 'Status: inactive' in ufw_status.stdout"
+- name: Collect service facts
+  ansible.builtin.service_facts:
+- name: Disable SSH server when installed
+  become: true
+  ansible.builtin.service:
+    name: '{{ item }}'
+    state: stopped
+    enabled: false
+  loop: [ssh.service, ssh.socket]
+  when: item in ansible_facts.services

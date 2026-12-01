@@ -1,0 +1,5 @@
+- name: Install uv in isolated pipx environment
+  ansible.builtin.command: pipx install uv
+  args:
+    creates: '{{ ansible_env.HOME }}/.local/bin/uv'
+  when: install_uv

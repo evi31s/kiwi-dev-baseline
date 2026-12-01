@@ -1,0 +1,17 @@
+format = "$username$hostname$directory$git_branch$git_status$python$line_break$character"
+[username]
+style_root = "bold #C47878"
+[hostname]
+ssh_only = true
+[directory]
+style = "#8CA9C4"
+[git_branch]
+symbol = "git:"
+style = "#B6A2CB"
+[git_status]
+style = "#C4AC76"
+[python]
+style = "#91B69B"
+[character]
+success_symbol = "[>](#91B69B)"
+error_symbol = "[>](#C47878)"

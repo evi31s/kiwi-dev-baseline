@@ -1,0 +1,24 @@
+- name: Create user configuration directory
+  ansible.builtin.file:
+    path: '{{ ansible_env.HOME }}/.config'
+    state: directory
+    mode: '0755'
+- name: Install shell configuration
+  ansible.builtin.copy:
+    src: bash.sh
+    dest: '{{ ansible_env.HOME }}/.config/kiwi-bash.sh'
+    mode: '0644'
+- name: Source managed configuration in interactive Bash
+  ansible.builtin.blockinfile:
+    path: '{{ ansible_env.HOME }}/.bashrc'
+    create: true
+    mode: '0644'
+    marker: '# {mark} KIWI BASELINE'
+    block: |
+      [[ $- == *i* ]] && source "$HOME/.config/kiwi-bash.sh"
+- name: Install prompt configuration
+  ansible.builtin.copy:
+    src: starship.toml
+    dest: '{{ ansible_env.HOME }}/.config/starship.toml'
+    mode: '0644'
+    backup: true
