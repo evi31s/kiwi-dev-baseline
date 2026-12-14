@@ -1,6 +1,10 @@
 - name: Inspect workstation
   hosts: localhost
+  vars_files: [vars.yml]
   tasks:
+    - name: Report platform
+      ansible.builtin.debug:
+        msg: "{{ 'WSL' if (is_wsl | bool) else 'Desktop' }} / {{ ansible_facts.kernel }}"
     - ansible.builtin.debug:
         msg: '{{ ansible_distribution }} {{ ansible_distribution_version }} / {{ ansible_architecture }}'
     - ansible.builtin.command: git --version

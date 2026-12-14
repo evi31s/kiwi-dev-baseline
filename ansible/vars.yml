@@ -22,13 +22,14 @@ base_packages:
   - build-essential
   - python3-venv
   - pipx
+  - gh
+desktop_packages:
   - fonts-jetbrains-mono
   - unattended-upgrades
   - ufw
   - xfce4-screensaver
   - xfce4-terminal
   - spice-vdagent
-  - gh
 vscode_extensions:
   - ms-python.python
   - ms-python.vscode-pylance
@@ -40,3 +41,6 @@ vscode_extensions:
 install_vscode: true
 install_uv: true
 manage_firewall: true
+
+# WSL exposes a Microsoft kernel release (WSL 1 and 2).
+is_wsl: "{{ 'microsoft' in (ansible_facts.kernel | lower) or 'wsl' in (ansible_facts.kernel | lower) }}"

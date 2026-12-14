@@ -1,6 +1,6 @@
 # Setup and maintenance
 
-Use a local XFCE session with sudo privileges. Install from a snapshot. Do not run over SSH: firewall and SSH service changes may disconnect you. `update.yml` reapplies configuration and installs missing packages; it does not upgrade all software. Use `sudo apt update && sudo apt upgrade`, `pipx upgrade uv`, and VS Code extension updates separately. No automatic reboot is configured.
+Use a local XFCE or WSL session with sudo privileges. See [WSL setup](wsl.md) for platform differences. Install from a snapshot. Do not run over SSH: firewall and SSH service changes may disconnect you. `update.yml` reapplies configuration and installs missing packages; it does not upgrade all software. Use `sudo apt update && sudo apt upgrade`, `pipx upgrade uv`, and VS Code extension updates separately. No automatic reboot is configured.
 
 For Python: `uv python install 3.13`, `uv init`, `uv python pin 3.13`, `uv add requests`, `uv run main.py`. Commit `uv.lock` for applications.
 

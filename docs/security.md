@@ -7,3 +7,5 @@ Use passphrase-protected SSH keys. Keep production credentials outside AI-access
 Gitleaks and pre-commit are installed, not automatically enabled for every repository. Run `gitleaks --help` to determine the installed version's scan syntax (typically `gitleaks git` or older `gitleaks detect`). Configure project-specific hooks and test them with dummy secrets. Hooks are not a security boundary.
 
 References: https://docs.ansible.com/ansible/latest/vault_guide/index.html ; https://github.com/gitleaks/gitleaks ; https://pre-commit.com/ ; https://wiki.debian.org/UnattendedUpgrades .
+
+Under WSL the entire hardening role is skipped. Maintain Windows firewall, host security, WSL package updates and any exposed Linux services separately. No SSH service or WSL network configuration is changed.
