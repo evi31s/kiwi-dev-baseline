@@ -1,0 +1,23 @@
+{
+  "name": "evi-it",
+  "foreground": "#D4D9DF",
+  "background": "#20252B",
+  "cursorColor": "#D4D9DF",
+  "selectionBackground": "#59616A",
+  "black": "#20252B",
+  "red": "#C47878",
+  "green": "#91B69B",
+  "yellow": "#C4AC76",
+  "blue": "#8CA9C4",
+  "purple": "#B6A2CB",
+  "cyan": "#83B5B5",
+  "white": "#D4D9DF",
+  "brightBlack": "#87939F",
+  "brightRed": "#E09A9A",
+  "brightGreen": "#B0D1B8",
+  "brightYellow": "#E1CA95",
+  "brightBlue": "#AEC9E0",
+  "brightPurple": "#D2BDE2",
+  "brightCyan": "#A5D2D2",
+  "brightWhite": "#F0F2F4"
+}

@@ -1,7 +1,7 @@
 - name: Install Debian packages
   become: true
   ansible.builtin.apt:
-    name: '{{ base_packages }}'
+    name: '{{ base_packages + ([] if (is_wsl | bool) else desktop_packages) }}'
     state: present
     update_cache: true
     cache_valid_time: 3600

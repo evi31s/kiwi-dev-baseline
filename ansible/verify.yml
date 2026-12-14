@@ -29,11 +29,13 @@
     - name: Check editor
       ansible.builtin.command: code --version
       changed_when: false
-      when: install_vscode
+      when: install_vscode and not (is_wsl | bool)
     - name: Check clipboard packages are absent
       ansible.builtin.package_facts:
         manager: apt
+      when: not (is_wsl | bool)
     - ansible.builtin.assert:
         that:
           - "'xfce4-clipman' not in ansible_facts.packages"
           - "'xfce4-clipman-plugin' not in ansible_facts.packages"
+      when: not (is_wsl | bool)

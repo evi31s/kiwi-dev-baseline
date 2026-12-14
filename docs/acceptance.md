@@ -11,3 +11,14 @@
 - [ ] Repeat on ARM64 before declaring support validated.
 
 No live Debian VM tests were performed during generation. Package availability, marketplace access, and desktop behavior remain to be verified.
+
+## WSL 2 acceptance (2026.12.2)
+
+- [ ] Export the distribution before applying changes; record Git/SSH configuration locally.
+- [ ] Run explore.yml and confirm WSL detection.
+- [ ] Run bootstrap, verify, then update twice; inspect changes.
+- [ ] Confirm desktop, editor and hardening tasks are skipped; no XFCE packages newly installed.
+- [ ] Confirm existing Git identity, SSH files and WSL settings are unchanged.
+- [ ] Open a new Bash session and verify aliases, prompt, uv and Git access.
+- [ ] Optionally apply Windows Terminal palette and verify colors.
+- [ ] Repeat desktop acceptance on Debian 13 XFCE before merging.
