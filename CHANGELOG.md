@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Document the issue branch, session closeout, pull request and release workflow for contributors.
+
 ## 2026.12.2
 
 - Detect WSL automatically and install shared CLI, shell and Python configuration.
