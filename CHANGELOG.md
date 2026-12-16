@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- Add a repeatable AMD64 UTM acceptance test and a report that can be transferred through a shared folder.
 - Document the issue branch, session closeout, pull request and release workflow for contributors.
 
 ## 2026.12.2

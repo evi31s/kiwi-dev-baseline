@@ -1,5 +1,7 @@
 # Acceptance checklist
 
+For a clean-snapshot AMD64 UTM run, follow the [UTM acceptance test](../todo/verify-debian-utm-amd64.md) to collect and compare reports.
+
 - [ ] Fresh Debian 13 XFCE VM snapshot; run bootstrap as desktop user.
 - [ ] Run verify.yml and explore.yml; review all output.
 - [ ] Run bootstrap again; inspect unexpected changes.
